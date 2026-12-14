@@ -1,14 +1,26 @@
-# Zadanie 11: RAII – Zarządzanie zasobami i gwarancje wyjątków
+# Task 11: RAII – Resource Management and Exception Safety
 
-## Polecenie
-Zaimplementuj klasę `ScopeFlagGuard` realizującą wzorzec RAII:
-1. Konstruktor `explicit ScopeFlagGuard(bool& flag)` ustawia `flag` na `true`.
-2. Destruktor przywraca `flag` na `false` (nawet gdy opuszczamy zakres przez wyjątek!).
-3. Zablokuj możliwość kopiowania i przenoszenia klasy (`= delete`).
-4. Zaimplementuj funkcję `void execute_with_guard(bool& activeFlag, bool shouldThrow)`, która tworzy lokalny obiekt `ScopeFlagGuard`, a jeśli `shouldThrow == true`, rzuca `std::runtime_error("Failure")`.
+## Objective
 
-## Kryteria oceny (0-3 pkt)
-- **0 pkt:** Flaga pozostaje `true` po rzuceniu wyjątku.
-- **1 pkt:** Działa przy normalnym wyjściu, ale brak zablokowania kopiowania (`= delete`).
-- **2 pkt:** Poprawne RAII i blokada kopiowania.
-- **3 pkt:** Czysta, idiomatyczna implementacja zgodna z zasadami bezpieczeństwa wyjątków.
+Implement class `ScopeFlagGuard` implementing the RAII pattern:
+
+1. Constructor `explicit ScopeFlagGuard(bool& flag)` sets `flag` to `true`
+2. Destructor restores `flag` to `false` (even when exiting scope via exception!)
+3. Block copying and moving of the class (use `= delete`)
+4. Implement function `void execute_with_guard(bool& activeFlag, bool shouldThrow)`:
+   - Creates a local `ScopeFlagGuard` object
+   - If `shouldThrow == true`, throws `std::runtime_error("Failure")`
+
+## Implementation Requirements
+
+- Implement RAII pattern correctly
+- Ensure destructor is always called (exception safety)
+- Use `= delete` to prevent copying and moving
+- Provide strong exception guarantee where applicable
+
+## Evaluation Criteria (0-3 points)
+
+- **0 points:** Flag remains `true` after throwing an exception
+- **1 point:** Works on normal exit, but missing copy/move blocking (`= delete`)
+- **2 points:** Correct RAII and copy/move blocking
+- **3 points:** Clean, idiomatic implementation following exception safety principles

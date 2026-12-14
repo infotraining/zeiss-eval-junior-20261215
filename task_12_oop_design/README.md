@@ -1,12 +1,25 @@
-# Zadanie 12: Object-Oriented Programming (Enkapsulacja i Kompozycja)
+# Task 12: Object-Oriented Programming (Encapsulation and Composition)
 
-## Polecenie
-1. **Enkapsulacja i niezmienniki:** Zaimplementuj klasę `SimpleDate(int day, int month, int year)`:
-   - Waliduj poprawność daty w konstruktorze oraz metodzie `set_month(int month)`: `year >= 1900`, `1 <= month <= 12`, `1 <= day <= 31`. W razie błędu rzuć `std::invalid_argument`, nie zmieniając stanu obiektu.
-2. **Mockowanie zależności:** Napisz test jednostkowy, który zweryfikuje, czy `NotificationService.send_alert()` wywołuje metodę `log()` na przekazanym loggerze z odpowiednim komunikatem.
+## Objective
 
-## Kryteria oceny (0-3 pkt)
-- **0 pkt:** Publiczne pola bez walidacji lub użycie dziedziczenia zamiast kompozycji.
-- **1 pkt:** Walidacja tylko w konstruktorze, brak walidacji w `set_month()`.
-- **2 pkt:** Poprawna enkapsulacja i wstrzykiwanie zależności przez interfejs.
-- **3 pkt:** Pełna ochrona niezmienników (silna gwarancja wyjątków) oraz czysta kompozycja.
+1. **Encapsulation and Invariants:** Implement class `SimpleDate(int day, int month, int year)`:
+   - Validate date correctness in constructor and method `set_month(int month)`: `year >= 1900`, `1 <= month <= 12`, `1 <= day <= 31`
+   - Throw `std::invalid_argument` on error without changing object state
+   - Use private fields and public methods for validation
+
+2. **Dependency Mocking:** Write a unit test verifying that `NotificationService.send_alert()` calls the `log()` method on the passed logger with appropriate message
+
+## Implementation Requirements
+
+- Use proper encapsulation with private fields
+- Validate invariants before state changes
+- Provide strong exception guarantee
+- Use composition instead of inheritance
+- Apply dependency injection pattern
+
+## Evaluation Criteria (0-3 points)
+
+- **0 points:** Public fields without validation or inheritance instead of composition
+- **1 point:** Validation only in constructor, missing validation in `set_month()`
+- **2 points:** Correct encapsulation and dependency injection through interface
+- **3 points:** Complete invariant protection (strong exception guarantee) and clean composition

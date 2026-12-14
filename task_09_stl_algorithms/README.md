@@ -1,12 +1,28 @@
-# Zadanie 9: Algorytmy STL (`std::accumulate`, `std::sort`, `std::lower_bound`)
+# Task 9: STL Algorithms (`std::accumulate`, `std::sort`, `std::lower_bound`)
 
-## Polecenie
-Dana jest struktura `Product { int id; double price; bool inStock; };`.
-1. Zaimplementuj funkcję `double total_in_stock_gross_value(const std::vector<Product>& products, double vatRate)`, która za pomocą `std::accumulate` oblicza łączną wartość brutto (`price * (1.0 + vatRate)`) tylko dla produktów dostępnych (`inStock == true`).
-2. Zaimplementuj funkcję `const Product* find_product_by_id(std::vector<Product>& products, int targetId)`, która sortuje wektor rosnąco po `id` (używając `std::sort`), a następnie wyszukuje produkt za pomocą `std::lower_bound` i zwraca wskaźnik na niego (lub `nullptr`, jeśli nie istnieje).
+## Objective
 
-## Kryteria oceny (0-3 pkt)
-- **0 pkt:** Błędny typ akumulatora (np. `0` zamiast `0.0` obcinające ułamki) lub brak sortowania przed `lower_bound`.
-- **1 pkt:** Zaimplementowane surowymi pętlami zamiast algorytmów STL.
-- **2 pkt:** Użycie algorytmów STL, ale brak sprawdzenia `it->id == targetId` po `lower_bound`.
-- **3 pkt:** Pełne, poprawne użycie `std::accumulate`, `std::sort` i `std::lower_bound`.
+Given structure `Product { int id; double price; bool inStock; }`:
+
+1. Implement `double total_in_stock_gross_value(const std::vector<Product>& products, double vatRate)`:
+   - Uses `std::accumulate` to calculate total gross value (`price * (1.0 + vatRate)`)
+   - Only for products available (`inStock == true`)
+
+2. Implement `const Product* find_product_by_id(std::vector<Product>& products, int targetId)`:
+   - Sorts vector in ascending order by `id` (using `std::sort`)
+   - Then searches for the product using `std::lower_bound`
+   - Returns pointer to the product (or `nullptr` if not found)
+
+## Implementation Requirements
+
+- Use STL algorithms correctly
+- Use correct accumulator types
+- Sort before binary search
+- Verify result validity after `lower_bound`
+
+## Evaluation Criteria (0-3 points)
+
+- **0 points:** Wrong accumulator type (e.g., `0` instead of `0.0` truncating decimals) or missing sort before `lower_bound`
+- **1 point:** Implemented using raw loops instead of STL algorithms
+- **2 points:** Use of STL algorithms, but missing `it->id == targetId` check after `lower_bound`
+- **3 points:** Complete, correct use of `std::accumulate`, `std::sort`, and `std::lower_bound`
